@@ -1,0 +1,55 @@
+<%- include('partials/header') %>
+<section class="section free-catalogue">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Free <span>Movies</span></h1>
+      <p class="detail-desc">Discover classic films with public-domain rights metadata from the Internet Archive.</p>
+    </div>
+    <a class="see-all" href="https://archive.org/details/feature_films" target="_blank" rel="noopener noreferrer">Explore the Archive ↗</a>
+  </div>
+
+  <div class="free-catalogue-toolbar">
+    <label class="free-search-label" for="freeMovieSearch">Search movie titles</label>
+    <input id="freeMovieSearch" type="search" placeholder="Search titles, e.g. Sherlock Holmes..." autocomplete="off">
+    <label class="free-sort-label" for="freeMovieSort">Sort</label>
+    <select id="freeMovieSort">
+      <option value="popular">Most popular</option>
+      <option value="newest">Recently added</option>
+    </select>
+    <button class="btn btn-gold" id="freeMovieSearchBtn" type="button">Search</button>
+  </div>
+
+  <div class="free-category-row" aria-label="Filter by genre">
+    <button class="free-chip active" data-genre="all" type="button">All films</button>
+    <button class="free-chip" data-genre="action" type="button">Action</button>
+    <button class="free-chip" data-genre="comedy" type="button">Comedy</button>
+    <button class="free-chip" data-genre="drama" type="button">Drama</button>
+    <button class="free-chip" data-genre="horror" type="button">Horror</button>
+    <button class="free-chip" data-genre="romance" type="button">Romance</button>
+    <button class="free-chip" data-genre="science fiction" type="button">Sci-fi</button>
+    <button class="free-chip" data-genre="western" type="button">Western</button>
+  </div>
+
+  <div class="free-results-line"><span id="freeMovieCount">Loading films…</span><span>External source · No movie files stored in K STREAMS</span></div>
+  <div id="freeMovieGrid" class="free-movie-grid" aria-live="polite">
+    <div class="free-loading"><span class="loading"></span> Loading the free movie library…</div>
+  </div>
+  <div id="freeMoviePagination" class="free-pagination"></div>
+
+  <section class="free-sources">
+    <h2>More free and legal movie libraries</h2>
+    <p>These services have different catalogues and playback or download rules. Availability varies by country and title.</p>
+    <div class="free-source-grid">
+      <a href="https://archive.org/details/feature_films" target="_blank" rel="noopener noreferrer"><strong>Internet Archive</strong><span>Public-domain and community-uploaded films. Check each item's rights and download formats.</span></a>
+      <a href="https://www.loc.gov/film-and-videos/" target="_blank" rel="noopener noreferrer"><strong>Library of Congress</strong><span>Historic films and curated audiovisual collections.</span></a>
+      <a href="https://studio.blender.org/films/" target="_blank" rel="noopener noreferrer"><strong>Blender Open Movies</strong><span>Openly licensed animated films and creative projects.</span></a>
+      <a href="https://commons.wikimedia.org/wiki/Category:Videos" target="_blank" rel="noopener noreferrer"><strong>Wikimedia Commons</strong><span>Free-licensed and public-domain video files.</span></a>
+      <a href="https://www.plex.tv/watch-free/" target="_blank" rel="noopener noreferrer"><strong>Plex Free Movies</strong><span>Ad-supported streaming; downloads are not generally offered.</span></a>
+      <a href="https://tubitv.com/" target="_blank" rel="noopener noreferrer"><strong>Tubi</strong><span>Free ad-supported streaming where the service is available.</span></a>
+      <a href="https://pluto.tv/" target="_blank" rel="noopener noreferrer"><strong>Pluto TV</strong><span>Free ad-supported live channels and on-demand titles in supported regions.</span></a>
+    </div>
+  </section>
+  <p class="free-rights-note">Rights notice: the catalogue filters for items whose Internet Archive metadata includes a public-domain licence URL. Metadata is supplied by uploaders and is not a legal guarantee. Review the rights statement on the original item page, including any restrictions that apply in your country, before reuse or redistribution. K STREAMS links to the source and does not re-host these films.</p>
+</section>
+<script src="/js/free-movies.js" defer></script>
+<%- include('partials/footer') %>

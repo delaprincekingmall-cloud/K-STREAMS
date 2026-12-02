@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: k-streams
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@kstreams.local
+      - key: ADMIN_PASSWORD
+        value: Admin@KStreams2026!
+      - key: PORT
+        value: 10000
+    disk:
+      name: kstreams-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

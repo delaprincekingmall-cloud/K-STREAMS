@@ -1,0 +1,120 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1><%= settings.homepage_hero_title || 'Welcome to K STREAMS' %></h1>
+    <p><%= settings.homepage_hero_subtitle || 'Discover premium cinematic experiences. Authorized content only.' %></p>
+    <div class="hero-actions">
+      <a href="/movies" class="btn btn-gold">Browse Movies</a>
+      <% if (!user) { %>
+        <a href="/register" class="btn btn-ghost">Join Free</a>
+      <% } else if (user.membership !== 'premium') { %>
+        <a href="/profile" class="btn btn-ghost">Upgrade to Premium</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (featured && featured.length) { %>
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Featured <span>Titles</span></h2>
+    <a href="/movies?sort=featured" class="see-all">See all →</a>
+  </div>
+  <div class="movie-row">
+    <% featured.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy">
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+              <% if (m.is_featured) { %><span class="badge featured">FEATURED</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta">
+              <% if (m.year) { %><span><%= m.year %></span><% } %>
+              <% if (m.genres && m.genres[0]) { %><span>· <%= m.genres[0] %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (trending && trending.length) { %>
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Trending <span>Now</span></h2>
+    <a href="/movies?sort=popular" class="see-all">See all →</a>
+  </div>
+  <div class="movie-row">
+    <% trending.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy">
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta">
+              <% if (m.year) { %><span><%= m.year %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (recent && recent.length) { %>
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Recently <span>Added</span></h2>
+    <a href="/movies" class="see-all">See all →</a>
+  </div>
+  <div class="movie-row">
+    <% recent.forEach(m => { %>
+      <article class="movie-card">
+        <a href="/movies/<%= m.id %>">
+          <div class="poster-wrap">
+            <img src="<%= m.poster_url || '/images/placeholder-poster.svg' %>" alt="<%= m.title %>" loading="lazy">
+            <div class="poster-badges">
+              <% if (m.is_premium) { %><span class="badge premium">PREMIUM</span><% } else { %><span class="badge free">FREE</span><% } %>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title"><%= m.title %></h3>
+            <div class="card-meta">
+              <% if (m.year) { %><span><%= m.year %></span><% } %>
+            </div>
+          </div>
+        </a>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (genres && genres.length) { %>
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Browse by <span>Genre</span></h2>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
+    <% genres.forEach(g => { %>
+      <a href="/movies?genre=<%= encodeURIComponent(g) %>" class="btn btn-ghost btn-sm"><%= g %></a>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>
